@@ -8,13 +8,12 @@ class ConseilsPage extends StatefulWidget {
 }
 
 class _ConseilsPageState extends State<ConseilsPage> {
-  // Couleurs de la page
   static const vert = Color(0xFF237600);
   static const vertFonce = Color(0xFF07351C);
   static const fond = Color(0xFFF5F8F2);
   static const vertClair = Color(0xFFE5F2D9);
 
-  // Liste des plantes disponibles
+  // Plantes prises en charge par l'application
   static const _plantes = {
     'Tomate': 'assets/tomate.png',
     'Pomme de terre': 'assets/poTerre.png',
@@ -25,13 +24,14 @@ class _ConseilsPageState extends State<ConseilsPage> {
   String? _plante;
   _Maladie? _selection;
 
+  // Libérer le contrôleur de recherche
   @override
   void dispose() {
     _recherche.dispose();
     super.dispose();
   }
 
-  // Sélectionner une plante
+  // Réinitialiser la recherche lors du changement de plante
   void _choisirPlante(String? nom) {
     _recherche.clear();
 
@@ -66,14 +66,11 @@ class _ConseilsPageState extends State<ConseilsPage> {
               padding: const EdgeInsets.all(18),
               children: [
                 _banniere(),
-
                 const SizedBox(height: 18),
 
                 _barreRecherche(),
-
                 const SizedBox(height: 20),
 
-                // Afficher la plante sélectionnée
                 if (_plante != null)
                   Align(
                     alignment: Alignment.centerLeft,
@@ -85,7 +82,7 @@ class _ConseilsPageState extends State<ConseilsPage> {
                     ),
                   ),
 
-                // Afficher les résultats ou les conseils
+                // Afficher les résultats ou la fiche sélectionnée
                 if (fiche == null)
                   _resultats()
                 else
@@ -98,7 +95,7 @@ class _ConseilsPageState extends State<ConseilsPage> {
     );
   }
 
-  // Recherche des plantes et des maladies
+  // Filtrer les plantes et les maladies selon la recherche
   Widget _resultats() {
     final mot = _recherche.text.trim().toLowerCase();
 
@@ -119,10 +116,8 @@ class _ConseilsPageState extends State<ConseilsPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Affichage des plantes
         if (_plante == null && plantes.isNotEmpty) ...[
           _titre('Explorez vos plantes'),
-
           const SizedBox(height: 12),
 
           Row(
@@ -139,7 +134,6 @@ class _ConseilsPageState extends State<ConseilsPage> {
           ),
         ],
 
-        // Affichage des maladies
         if (_plante != null || mot.isNotEmpty) ...[
           const SizedBox(height: 16),
 
@@ -166,7 +160,6 @@ class _ConseilsPageState extends State<ConseilsPage> {
     );
   }
 
-  // Logo de l'application
   Widget _logo() {
     return const Row(
       mainAxisSize: MainAxisSize.min,
@@ -178,9 +171,7 @@ class _ConseilsPageState extends State<ConseilsPage> {
             children: [
               TextSpan(
                 text: 'Care',
-                style: TextStyle(
-                  color: Color(0xFF78B900),
-                ),
+                style: TextStyle(color: Color(0xFF78B900)),
               ),
             ],
           ),
@@ -192,16 +183,11 @@ class _ConseilsPageState extends State<ConseilsPage> {
 
         SizedBox(width: 5),
 
-        Icon(
-          Icons.eco_outlined,
-          color: vert,
-          size: 28,
-        ),
+        Icon(Icons.eco_outlined, color: vert, size: 28),
       ],
     );
   }
 
-  // Bannière de présentation
   Widget _banniere() {
     return Container(
       decoration: BoxDecoration(
@@ -245,7 +231,6 @@ class _ConseilsPageState extends State<ConseilsPage> {
     );
   }
 
-  // Barre de recherche
   Widget _barreRecherche() {
     return Container(
       decoration: BoxDecoration(
@@ -293,7 +278,6 @@ class _ConseilsPageState extends State<ConseilsPage> {
               : null,
 
           border: InputBorder.none,
-
           contentPadding: const EdgeInsets.symmetric(
             vertical: 17,
           ),
@@ -302,7 +286,6 @@ class _ConseilsPageState extends State<ConseilsPage> {
     );
   }
 
-  // Style commun des titres
   Widget _titre(String nom) {
     return Text(
       nom,
@@ -314,7 +297,6 @@ class _ConseilsPageState extends State<ConseilsPage> {
     );
   }
 
-  // Carte d'une plante
   Widget _cartePlante(String nom, String image) {
     return Card(
       color: Colors.white,
@@ -383,7 +365,6 @@ class _ConseilsPageState extends State<ConseilsPage> {
     );
   }
 
-  // Carte d'une maladie
   Widget _carteMaladie(_Maladie m) {
     return Card(
       color: Colors.white,
@@ -405,10 +386,7 @@ class _ConseilsPageState extends State<ConseilsPage> {
 
         leading: const CircleAvatar(
           backgroundColor: vertClair,
-          child: Icon(
-            Icons.eco_outlined,
-            color: vert,
-          ),
+          child: Icon(Icons.eco_outlined, color: vert),
         ),
 
         title: Text(
@@ -429,7 +407,7 @@ class _ConseilsPageState extends State<ConseilsPage> {
     );
   }
 
-  // Fiche de prévention d'une maladie
+  // Afficher les conseils de prévention de la maladie choisie
   Widget _ficheConseils(_Maladie m) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -441,10 +419,7 @@ class _ConseilsPageState extends State<ConseilsPage> {
             });
           },
 
-          icon: const Icon(
-            Icons.arrow_back,
-            color: vert,
-          ),
+          icon: const Icon(Icons.arrow_back, color: vert),
 
           label: const Text(
             'Retour aux résultats',
@@ -543,7 +518,6 @@ class _ConseilsPageState extends State<ConseilsPage> {
     );
   }
 
-  // Style commun des rubriques de conseils
   Widget _information(
     IconData icone,
     String titre,
@@ -573,7 +547,7 @@ class _ConseilsPageState extends State<ConseilsPage> {
   }
 }
 
-// Modèle représentant une maladie
+// Modèle de données d'une maladie
 class _Maladie {
   final String plante;
   final String nom;
@@ -596,94 +570,70 @@ class _Maladie {
   });
 }
 
-// Liste des maladies et conseils de prévention
+// Conseils general disponibles 
 const _maladies = [
   _Maladie(
     plante: 'Tomate',
     nom: 'Alternariose',
-
     arrosage:
         'Arrosez au pied des plants sans mouiller les feuilles.',
-
     entretien:
         'Paillez le sol et espacez les plants pour laisser circuler l’air.',
-
     surveillance:
         'Vérifiez régulièrement les feuilles du bas.',
-
     hygiene:
         'Retirez les feuilles atteintes et nettoyez les outils utilisés.',
-
     prevention:
         'Alternez les cultures et choisissez des variétés résistantes.',
-
     source: 'Université du Minnesota',
   ),
 
   _Maladie(
     plante: 'Tomate',
     nom: 'Mildiou',
-
     arrosage:
         'Arrosez de préférence le matin pour garder le feuillage sec.',
-
     entretien:
         'Espacez les plants et utilisez des tuteurs pour faciliter l’aération.',
-
     surveillance:
         'Surveillez les feuilles, surtout pendant les périodes humides.',
-
     hygiene:
         'Éliminez les plants infectés pour protéger les autres.',
-
     prevention:
         'Choisissez des plants sains et des variétés résistantes.',
-
     source: 'Université du Connecticut',
   ),
 
   _Maladie(
     plante: 'Pomme de terre',
     nom: 'Alternariose',
-
     arrosage:
         'Arrosez directement le sol en évitant de mouiller le feuillage.',
-
     entretien:
         'Assurez une fertilisation équilibrée et espacez les plants.',
-
     surveillance:
         'Examinez régulièrement les feuilles pour repérer les premières taches.',
-
     hygiene:
         'Retirez les résidus de plantes malades après la récolte.',
-
     prevention:
         'Évitez de cultiver des pommes de terre ou des tomates '
         'au même endroit plusieurs années de suite.',
-
     source: 'Université du Minnesota',
   ),
 
   _Maladie(
     plante: 'Pomme de terre',
     nom: 'Mildiou',
-
     arrosage:
         'Évitez de laisser les feuilles humides pendant longtemps.',
-
     entretien:
         'Ramenez de la terre autour des plants pour protéger les tubercules.',
-
     surveillance:
         'Inspectez les plants régulièrement, notamment par temps humide.',
-
     hygiene:
         'Éliminez les tubercules infectés et les repousses spontanées.',
-
     prevention:
         'Utilisez des tubercules de plantation certifiés sains.',
-
     source: 'Université du Connecticut',
   ),
 ];

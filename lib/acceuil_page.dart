@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+// Couleurs principales de l'application
 const darkGreen = Color(0xFF07351C);
 const lightGreen = Color(0xFF559B08);
 
@@ -10,6 +11,7 @@ class AccueilPage extends StatelessWidget {
     required this.onLogin,
   });
 
+  // Actions de navigation vers l'inscription et la connexion
   final VoidCallback onRegister;
   final VoidCallback onLogin;
 
@@ -18,6 +20,7 @@ class AccueilPage extends StatelessWidget {
     return Scaffold(
       body: LayoutBuilder(
         builder: (context, constraints) {
+          // Choisir l'affichage selon la largeur de l'écran
           final desktop = constraints.maxWidth >= 800;
 
           return Container(
@@ -40,10 +43,11 @@ class AccueilPage extends StatelessWidget {
     );
   }
 
-  // Affichage sur mobile
+  // Organisation verticale du contenu sur mobile
   Widget _mobile() {
     return LayoutBuilder(
       builder: (context, constraints) {
+        // Permettre le défilement sur les petits écrans
         return SingleChildScrollView(
           child: ConstrainedBox(
             constraints: BoxConstraints(
@@ -56,7 +60,7 @@ class AccueilPage extends StatelessWidget {
                 children: [
                   _logo(40),
 
-                  // Espace réservé à l'image de la feuille
+                  // Espace réservé à la feuille de l'image de fond
                   SizedBox(height: constraints.maxHeight * 0.32),
 
                   Column(
@@ -91,13 +95,13 @@ class AccueilPage extends StatelessWidget {
     );
   }
 
-  // Affichage sur grand écran
+  // Affichage sur grand écran avec deux colonnes
   Widget _desktop() {
     return Padding(
       padding: const EdgeInsets.all(35),
       child: Row(
         children: [
-          // Partie gauche
+          // Adapter la taille du contenu à l'espace disponible
           Expanded(
             child: FittedBox(
               fit: BoxFit.scaleDown,
@@ -159,7 +163,7 @@ class AccueilPage extends StatelessWidget {
 
           const SizedBox(width: 20),
 
-          // Partie droite
+          // Illustration de l'application à droite
           Expanded(
             child: Image.asset(
               'assets/mobile.png',
@@ -171,7 +175,6 @@ class AccueilPage extends StatelessWidget {
     );
   }
 
-  // Logo de l'application
   Widget _logo(double taille) {
     return FittedBox(
       fit: BoxFit.scaleDown,
@@ -187,7 +190,7 @@ class AccueilPage extends StatelessWidget {
     );
   }
 
-  // Message de bienvenue
+  // Adapter le texte et son alignement selon le type d'écran
   Widget _titre(double taille, bool mobile) {
     return Text.rich(
       TextSpan(
@@ -215,7 +218,7 @@ class AccueilPage extends StatelessWidget {
     );
   }
 
-  // Style commun des boutons
+  // Bouton réutilisable pour l'inscription et la connexion
   Widget _bouton(
     String texte,
     IconData icone,
@@ -231,6 +234,7 @@ class AccueilPage extends StatelessWidget {
         borderRadius: BorderRadius.circular(30),
         border: Border.all(color: lightGreen),
 
+        // Appliquer un dégradé différent selon le bouton
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
