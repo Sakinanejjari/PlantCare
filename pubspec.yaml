@@ -1,0 +1,34 @@
+name: fikra
+
+environment:
+  sdk: '^3.13.0'
+
+dependencies:
+  bcrypt: ^1.2.2
+  flutter:
+    sdk: flutter
+  path: ^1.9.1
+  shared_preferences: ^2.5.6
+  sqflite: ^2.4.6
+  sqflite_common_ffi_web: ^1.3.2
+
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/font.png
+    - assets/welcome.png
+    - assets/mobile.png
+    - assets/font_info.png
+    - assets/HomePage.png
+    - assets/HomePage2.png
+    - assets/tomate.png
+    - assets/poTerre.png
+
+
+
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
