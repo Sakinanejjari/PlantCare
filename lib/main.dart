@@ -4,7 +4,7 @@ import 'acceuil_page.dart';
 import 'auth_page.dart';
 import 'plant_care_home.dart';
 import 'conseils_page.dart';
-
+import 'camera_page.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await auth.lancement();
