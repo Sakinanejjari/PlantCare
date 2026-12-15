@@ -54,8 +54,8 @@ class _AuthGateState extends State<AuthGate> {
       builder: (context, child) {
         if (auth.isConnected) {
           return PlantCareHome(
-            onCamera: () => message(context, 'Caméra'),
-            onGallery: () => message(context, 'Galerie'),
+           onCamera: () => ouvrirCamera(context),
+            onGallery: () => ouvrirGalerie(context),
             onTips: () {
             Navigator.push(
             context,
