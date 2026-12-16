@@ -1,0 +1,167 @@
+{
+  "version": 2,
+  "fiches": [
+    {
+      "id": "tomate_alternariose",
+      "classe_modele": "Tomato___Early_blight",
+      "nom_maladie": "Alternariose",
+      "plante": "Tomate",
+      "saine": false,
+      "description": "Maladie fongique (Alternaria solani) qui touche d’abord les feuilles les plus âgées et affaiblit progressivement la plante.",
+      "symptomes": [
+        "Taches brunes avec anneaux concentriques en forme de cible",
+        "Jaunissement autour des taches",
+        "Chute des feuilles atteintes, en commençant par le bas de la plante"
+      ],
+      "causes": [
+        "Infection par Alternaria solani",
+        "Chaleur combinée à l’humidité",
+        "Plantes stressées ou peu nourries"
+      ],
+      "traitement": [
+        "Supprimer les feuilles atteintes et les détruire",
+        "Éviter les éclaboussures d’eau sur le feuillage",
+        "Appliquer un fongicide homologué selon les recommandations locales"
+      ],
+      "arrosage": "Arrosez au pied des plants sans mouiller les feuilles.",
+      "entretien": "Paillez le sol et espacez les plants pour laisser circuler l’air.",
+      "surveillance": "Vérifiez régulièrement les feuilles du bas.",
+      "hygiene": "Retirez les feuilles atteintes et nettoyez les outils utilisés.",
+      "prevention": "Alternez les cultures et choisissez des variétés résistantes.",
+      "source": "Université du Minnesota",
+      "image_illustrative": null
+    },
+    {
+      "id": "tomate_mildiou",
+      "classe_modele": "Tomato___Late_blight",
+      "nom_maladie": "Mildiou",
+      "plante": "Tomate",
+      "saine": false,
+      "description": "Maladie provoquée par Phytophthora infestans. Elle se propage très vite par temps frais et humide et peut détruire feuilles, tiges et fruits.",
+      "symptomes": [
+        "Taches brunes irrégulières, d’aspect huileux, sur les feuilles",
+        "Duvet blanchâtre au revers des feuilles quand l’humidité est forte",
+        "Taches brun foncé sur les tiges",
+        "Zones brunes et dures sur les fruits"
+      ],
+      "causes": [
+        "Infection par Phytophthora infestans",
+        "Temps frais et humide, pluies fréquentes",
+        "Feuillage resté mouillé longtemps"
+      ],
+      "traitement": [
+        "Retirer et détruire les parties atteintes (ne pas les mettre au compost)",
+        "Éviter de mouiller le feuillage lors de l’arrosage",
+        "Appliquer un fongicide homologué selon les recommandations locales",
+        "Demander l’avis d’un spécialiste agricole si la maladie progresse"
+      ],
+      "arrosage": "Arrosez de préférence le matin pour garder le feuillage sec.",
+      "entretien": "Espacez les plants et utilisez des tuteurs pour faciliter l’aération.",
+      "surveillance": "Surveillez les feuilles, surtout pendant les périodes humides.",
+      "hygiene": "Éliminez les plants infectés pour protéger les autres.",
+      "prevention": "Choisissez des plants sains et des variétés résistantes.",
+      "source": "Université du Connecticut",
+      "image_illustrative": null
+    },
+    {
+      "id": "tomate_saine",
+      "classe_modele": "Tomato___healthy",
+      "nom_maladie": "Feuille de tomate saine",
+      "plante": "Tomate",
+      "saine": true,
+      "description": "Aucun signe de maladie n’a été détecté sur cette feuille.",
+      "symptomes": [],
+      "causes": [],
+      "traitement": [
+        "Aucun traitement nécessaire"
+      ],
+      "arrosage": "",
+      "entretien": "",
+      "surveillance": "Continuez à surveiller régulièrement les feuilles.",
+      "hygiene": "",
+      "prevention": "",
+      "source": "",
+      "image_illustrative": null
+    },
+    {
+      "id": "pomme_de_terre_alternariose",
+      "classe_modele": "Potato___Early_blight",
+      "nom_maladie": "Alternariose",
+      "plante": "Pomme de terre",
+      "saine": false,
+      "description": "Maladie fongique (Alternaria solani) qui forme des taches sur les feuilles et peut réduire le rendement.",
+      "symptomes": [
+        "Taches brunes avec anneaux concentriques sur les feuilles les plus âgées",
+        "Jaunissement autour des taches",
+        "Taches sombres et légèrement enfoncées sur les tubercules"
+      ],
+      "causes": [
+        "Infection par Alternaria solani",
+        "Alternance de périodes humides et sèches",
+        "Plants stressés ou mal nourris"
+      ],
+      "traitement": [
+        "Retirer les feuilles fortement atteintes",
+        "Appliquer un fongicide homologué selon les recommandations locales",
+        "Demander l’avis d’un spécialiste agricole si la maladie progresse"
+      ],
+      "arrosage": "Arrosez directement le sol en évitant de mouiller le feuillage.",
+      "entretien": "Assurez une fertilisation équilibrée et espacez les plants.",
+      "surveillance": "Examinez régulièrement les feuilles pour repérer les premières taches.",
+      "hygiene": "Retirez les résidus de plantes malades après la récolte.",
+      "prevention": "Évitez de cultiver des pommes de terre ou des tomates au même endroit plusieurs années de suite.",
+      "source": "Université du Minnesota",
+      "image_illustrative": null
+    },
+    {
+      "id": "pomme_de_terre_mildiou",
+      "classe_modele": "Potato___Late_blight",
+      "nom_maladie": "Mildiou",
+      "plante": "Pomme de terre",
+      "saine": false,
+      "description": "Maladie causée par Phytophthora infestans. Elle peut détruire le feuillage en quelques jours et atteindre les tubercules.",
+      "symptomes": [
+        "Taches vert pâle à brunes sur les feuilles, souvent bordées d’un halo",
+        "Duvet blanchâtre au revers des feuilles par temps humide",
+        "Pourriture brune des tubercules"
+      ],
+      "causes": [
+        "Infection par Phytophthora infestans",
+        "Temps frais, humide et pluvieux",
+        "Tubercules ou débris contaminés restés dans le sol"
+      ],
+      "traitement": [
+        "Arracher et détruire les plants fortement atteints",
+        "Appliquer un fongicide homologué selon les recommandations locales",
+        "Demander l’avis d’un spécialiste agricole"
+      ],
+      "arrosage": "Évitez de laisser les feuilles humides pendant longtemps.",
+      "entretien": "Ramenez de la terre autour des plants pour protéger les tubercules.",
+      "surveillance": "Inspectez les plants régulièrement, notamment par temps humide.",
+      "hygiene": "Éliminez les tubercules infectés et les repousses spontanées.",
+      "prevention": "Utilisez des tubercules de plantation certifiés sains.",
+      "source": "Université du Connecticut",
+      "image_illustrative": null
+    },
+    {
+      "id": "pomme_de_terre_saine",
+      "classe_modele": "Potato___healthy",
+      "nom_maladie": "Feuille de pomme de terre saine",
+      "plante": "Pomme de terre",
+      "saine": true,
+      "description": "Aucun signe de maladie n’a été détecté sur cette feuille.",
+      "symptomes": [],
+      "causes": [],
+      "traitement": [
+        "Aucun traitement nécessaire"
+      ],
+      "arrosage": "",
+      "entretien": "",
+      "surveillance": "Continuez à surveiller régulièrement les feuilles.",
+      "hygiene": "",
+      "prevention": "",
+      "source": "",
+      "image_illustrative": null
+    }
+  ]
+}
