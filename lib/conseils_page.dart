@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'fiche_maladie.dart';
+import 'service_connaissances.dart';
+
 class ConseilsPage extends StatefulWidget {
   const ConseilsPage({super.key});
 
@@ -8,30 +11,66 @@ class ConseilsPage extends StatefulWidget {
 }
 
 class _ConseilsPageState extends State<ConseilsPage> {
+  // Couleurs de la page
   static const vert = Color(0xFF237600);
   static const vertFonce = Color(0xFF07351C);
   static const fond = Color(0xFFF5F8F2);
   static const vertClair = Color(0xFFE5F2D9);
 
-  // Plantes prises en charge par l'application
-  static const _plantes = {
+  // Images des plantes (nom de la plante -> image)
+  static const _images = {
     'Tomate': 'assets/tomate.png',
     'Pomme de terre': 'assets/poTerre.png',
   };
 
   final _recherche = TextEditingController();
 
-  String? _plante;
-  _Maladie? _selection;
+  // Fiches chargées depuis la base de connaissances (maladies uniquement)
+  List<FicheMaladie> _maladies = [];
+  bool _chargement = true;
+  String? _erreur;
 
-  // Libérer le contrôleur de recherche
+  String? _plante;
+  FicheMaladie? _selection;
+
+  @override
+  void initState() {
+    super.initState();
+    _charger();
+  }
+
   @override
   void dispose() {
     _recherche.dispose();
     super.dispose();
   }
 
-  // Réinitialiser la recherche lors du changement de plante
+  // Charger les fiches depuis assets/connaissances/maladies.json
+  Future<void> _charger() async {
+    setState(() {
+      _chargement = true;
+      _erreur = null;
+    });
+
+    try {
+      final fiches = await ServiceConnaissances.instance.toutesLesFiches();
+      if (!mounted) return;
+
+      setState(() {
+        _maladies = fiches.where((f) => !f.saine).toList();
+        _chargement = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+
+      setState(() {
+        _erreur = 'Impossible de charger les conseils.';
+        _chargement = false;
+      });
+    }
+  }
+
+  // Sélectionner une plante
   void _choisirPlante(String? nom) {
     _recherche.clear();
 
@@ -66,11 +105,14 @@ class _ConseilsPageState extends State<ConseilsPage> {
               padding: const EdgeInsets.all(18),
               children: [
                 _banniere(),
+
                 const SizedBox(height: 18),
 
                 _barreRecherche(),
+
                 const SizedBox(height: 20),
 
+                // Afficher la plante sélectionnée
                 if (_plante != null)
                   Align(
                     alignment: Alignment.centerLeft,
@@ -82,8 +124,17 @@ class _ConseilsPageState extends State<ConseilsPage> {
                     ),
                   ),
 
-                // Afficher les résultats ou la fiche sélectionnée
-                if (fiche == null)
+                // Chargement, erreur, résultats ou fiche
+                if (_chargement)
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 40),
+                    child: Center(
+                      child: CircularProgressIndicator(color: vert),
+                    ),
+                  )
+                else if (_erreur != null)
+                  _messageErreur()
+                else if (fiche == null)
                   _resultats()
                 else
                   _ficheConseils(fiche),
@@ -95,29 +146,56 @@ class _ConseilsPageState extends State<ConseilsPage> {
     );
   }
 
-  // Filtrer les plantes et les maladies selon la recherche
+  // Message d'erreur avec bouton pour réessayer
+  Widget _messageErreur() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 30),
+      child: Column(
+        children: [
+          Text(
+            _erreur!,
+            style: const TextStyle(color: Colors.grey),
+          ),
+          const SizedBox(height: 10),
+          TextButton.icon(
+            onPressed: _charger,
+            icon: const Icon(Icons.refresh, color: vert),
+            label: const Text(
+              'Réessayer',
+              style: TextStyle(color: vert),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Recherche des plantes et des maladies
   Widget _resultats() {
     final mot = _recherche.text.trim().toLowerCase();
 
-    final plantes = _plantes.keys.where((nom) {
-      return nom.toLowerCase().contains(mot);
-    }).toList();
+    // Plantes présentes dans la base de connaissances
+    final plantes = _maladies
+        .map((m) => m.plante)
+        .toSet()
+        .where((nom) => nom.toLowerCase().contains(mot))
+        .toList();
 
     final maladies = _maladies.where((m) {
       if (_plante != null && m.plante != _plante) {
         return false;
       }
 
-      return '${m.nom} ${m.plante}'
-          .toLowerCase()
-          .contains(mot);
+      return '${m.nomMaladie} ${m.plante}'.toLowerCase().contains(mot);
     }).toList();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        // Affichage des plantes
         if (_plante == null && plantes.isNotEmpty) ...[
           _titre('Explorez vos plantes'),
+
           const SizedBox(height: 12),
 
           Row(
@@ -127,13 +205,14 @@ class _ConseilsPageState extends State<ConseilsPage> {
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.all(5),
-                    child: _cartePlante(nom, _plantes[nom]!),
+                    child: _cartePlante(nom, _images[nom]),
                   ),
                 ),
             ],
           ),
         ],
 
+        // Affichage des maladies
         if (_plante != null || mot.isNotEmpty) ...[
           const SizedBox(height: 16),
 
@@ -153,13 +232,13 @@ class _ConseilsPageState extends State<ConseilsPage> {
               ),
             ),
 
-          for (final m in maladies)
-            _carteMaladie(m),
+          for (final m in maladies) _carteMaladie(m),
         ],
       ],
     );
   }
 
+  // Logo de l'application
   Widget _logo() {
     return const Row(
       mainAxisSize: MainAxisSize.min,
@@ -171,7 +250,9 @@ class _ConseilsPageState extends State<ConseilsPage> {
             children: [
               TextSpan(
                 text: 'Care',
-                style: TextStyle(color: Color(0xFF78B900)),
+                style: TextStyle(
+                  color: Color(0xFF78B900),
+                ),
               ),
             ],
           ),
@@ -183,11 +264,16 @@ class _ConseilsPageState extends State<ConseilsPage> {
 
         SizedBox(width: 5),
 
-        Icon(Icons.eco_outlined, color: vert, size: 28),
+        Icon(
+          Icons.eco_outlined,
+          color: vert,
+          size: 28,
+        ),
       ],
     );
   }
 
+  // Bannière de présentation
   Widget _banniere() {
     return Container(
       decoration: BoxDecoration(
@@ -231,6 +317,7 @@ class _ConseilsPageState extends State<ConseilsPage> {
     );
   }
 
+  // Barre de recherche
   Widget _barreRecherche() {
     return Container(
       decoration: BoxDecoration(
@@ -278,6 +365,7 @@ class _ConseilsPageState extends State<ConseilsPage> {
               : null,
 
           border: InputBorder.none,
+
           contentPadding: const EdgeInsets.symmetric(
             vertical: 17,
           ),
@@ -286,6 +374,7 @@ class _ConseilsPageState extends State<ConseilsPage> {
     );
   }
 
+  // Style commun des titres
   Widget _titre(String nom) {
     return Text(
       nom,
@@ -297,7 +386,19 @@ class _ConseilsPageState extends State<ConseilsPage> {
     );
   }
 
-  Widget _cartePlante(String nom, String image) {
+  // Carte d'une plante
+  Widget _cartePlante(String nom, String? image) {
+    const imageParDefaut = ColoredBox(
+      color: vertClair,
+      child: Center(
+        child: Icon(
+          Icons.eco,
+          color: vert,
+          size: 45,
+        ),
+      ),
+    );
+
     return Card(
       color: Colors.white,
       elevation: 2,
@@ -316,21 +417,15 @@ class _ConseilsPageState extends State<ConseilsPage> {
           children: [
             AspectRatio(
               aspectRatio: 1.5,
-              child: Image.asset(
-                image,
-                fit: BoxFit.cover,
-
-                errorBuilder: (context, error, stackTrace) {
-                  return const ColoredBox(
-                    color: vertClair,
-                    child: Icon(
-                      Icons.eco,
-                      color: vert,
-                      size: 45,
+              child: image == null
+                  ? imageParDefaut
+                  : Image.asset(
+                      image,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) {
+                        return imageParDefaut;
+                      },
                     ),
-                  );
-                },
-              ),
             ),
 
             Padding(
@@ -365,7 +460,8 @@ class _ConseilsPageState extends State<ConseilsPage> {
     );
   }
 
-  Widget _carteMaladie(_Maladie m) {
+  // Carte d'une maladie
+  Widget _carteMaladie(FicheMaladie m) {
     return Card(
       color: Colors.white,
       elevation: 1,
@@ -386,11 +482,14 @@ class _ConseilsPageState extends State<ConseilsPage> {
 
         leading: const CircleAvatar(
           backgroundColor: vertClair,
-          child: Icon(Icons.eco_outlined, color: vert),
+          child: Icon(
+            Icons.eco_outlined,
+            color: vert,
+          ),
         ),
 
         title: Text(
-          m.nom,
+          m.nomMaladie,
           style: const TextStyle(
             color: vertFonce,
             fontWeight: FontWeight.bold,
@@ -407,8 +506,8 @@ class _ConseilsPageState extends State<ConseilsPage> {
     );
   }
 
-  // Afficher les conseils de prévention de la maladie choisie
-  Widget _ficheConseils(_Maladie m) {
+  // Fiche complète d'une maladie
+  Widget _ficheConseils(FicheMaladie m) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -419,7 +518,10 @@ class _ConseilsPageState extends State<ConseilsPage> {
             });
           },
 
-          icon: const Icon(Icons.arrow_back, color: vert),
+          icon: const Icon(
+            Icons.arrow_back,
+            color: vert,
+          ),
 
           label: const Text(
             'Retour aux résultats',
@@ -440,7 +542,7 @@ class _ConseilsPageState extends State<ConseilsPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                m.nom,
+                m.nomMaladie,
                 style: const TextStyle(
                   color: vertFonce,
                   fontSize: 25,
@@ -458,7 +560,36 @@ class _ConseilsPageState extends State<ConseilsPage> {
                 ),
               ),
 
+              if (m.description.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                Text(
+                  m.description,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    height: 1.5,
+                  ),
+                ),
+              ],
+
               const Divider(height: 30),
+
+              _liste(
+                Icons.search,
+                'Symptômes',
+                m.symptomes,
+              ),
+
+              _liste(
+                Icons.help_outline,
+                'Causes possibles',
+                m.causes,
+              ),
+
+              _liste(
+                Icons.medical_services_outlined,
+                'Traitement',
+                m.traitement,
+              ),
 
               _information(
                 Icons.water_drop_outlined,
@@ -492,13 +623,14 @@ class _ConseilsPageState extends State<ConseilsPage> {
 
               const Divider(height: 25),
 
-              Text(
-                'Source : ${m.source}',
-                style: const TextStyle(
-                  color: vert,
-                  fontSize: 12,
+              if (m.source.isNotEmpty)
+                Text(
+                  'Source : ${m.source}',
+                  style: const TextStyle(
+                    color: vert,
+                    fontSize: 12,
+                  ),
                 ),
-              ),
 
               const SizedBox(height: 10),
 
@@ -518,11 +650,30 @@ class _ConseilsPageState extends State<ConseilsPage> {
     );
   }
 
+  // Rubrique contenant une liste d'éléments (symptômes, causes, traitement)
+  Widget _liste(
+    IconData icone,
+    String titre,
+    List<String> elements,
+  ) {
+    return _information(
+      icone,
+      titre,
+      elements.map((e) => '• $e').join('\n'),
+    );
+  }
+
+  // Style commun des rubriques de conseils
   Widget _information(
     IconData icone,
     String titre,
     String contenu,
   ) {
+    // Ne rien afficher si la rubrique est vide
+    if (contenu.trim().isEmpty) {
+      return const SizedBox.shrink();
+    }
+
     return ListTile(
       contentPadding: EdgeInsets.zero,
 
@@ -546,94 +697,3 @@ class _ConseilsPageState extends State<ConseilsPage> {
     );
   }
 }
-
-// Modèle de données d'une maladie
-class _Maladie {
-  final String plante;
-  final String nom;
-  final String arrosage;
-  final String entretien;
-  final String surveillance;
-  final String hygiene;
-  final String prevention;
-  final String source;
-
-  const _Maladie({
-    required this.plante,
-    required this.nom,
-    required this.arrosage,
-    required this.entretien,
-    required this.surveillance,
-    required this.hygiene,
-    required this.prevention,
-    required this.source,
-  });
-}
-
-// Conseils general disponibles 
-const _maladies = [
-  _Maladie(
-    plante: 'Tomate',
-    nom: 'Alternariose',
-    arrosage:
-        'Arrosez au pied des plants sans mouiller les feuilles.',
-    entretien:
-        'Paillez le sol et espacez les plants pour laisser circuler l’air.',
-    surveillance:
-        'Vérifiez régulièrement les feuilles du bas.',
-    hygiene:
-        'Retirez les feuilles atteintes et nettoyez les outils utilisés.',
-    prevention:
-        'Alternez les cultures et choisissez des variétés résistantes.',
-    source: 'Université du Minnesota',
-  ),
-
-  _Maladie(
-    plante: 'Tomate',
-    nom: 'Mildiou',
-    arrosage:
-        'Arrosez de préférence le matin pour garder le feuillage sec.',
-    entretien:
-        'Espacez les plants et utilisez des tuteurs pour faciliter l’aération.',
-    surveillance:
-        'Surveillez les feuilles, surtout pendant les périodes humides.',
-    hygiene:
-        'Éliminez les plants infectés pour protéger les autres.',
-    prevention:
-        'Choisissez des plants sains et des variétés résistantes.',
-    source: 'Université du Connecticut',
-  ),
-
-  _Maladie(
-    plante: 'Pomme de terre',
-    nom: 'Alternariose',
-    arrosage:
-        'Arrosez directement le sol en évitant de mouiller le feuillage.',
-    entretien:
-        'Assurez une fertilisation équilibrée et espacez les plants.',
-    surveillance:
-        'Examinez régulièrement les feuilles pour repérer les premières taches.',
-    hygiene:
-        'Retirez les résidus de plantes malades après la récolte.',
-    prevention:
-        'Évitez de cultiver des pommes de terre ou des tomates '
-        'au même endroit plusieurs années de suite.',
-    source: 'Université du Minnesota',
-  ),
-
-  _Maladie(
-    plante: 'Pomme de terre',
-    nom: 'Mildiou',
-    arrosage:
-        'Évitez de laisser les feuilles humides pendant longtemps.',
-    entretien:
-        'Ramenez de la terre autour des plants pour protéger les tubercules.',
-    surveillance:
-        'Inspectez les plants régulièrement, notamment par temps humide.',
-    hygiene:
-        'Éliminez les tubercules infectés et les repousses spontanées.',
-    prevention:
-        'Utilisez des tubercules de plantation certifiés sains.',
-    source: 'Université du Connecticut',
-  ),
-];
