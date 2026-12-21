@@ -5,12 +5,12 @@ class AuthForm extends StatefulWidget {
   const AuthForm({
     super.key,
     required this.register,
-    required this.onBack,
+    this.onBack,
     required this.onSwitch,
   });
 
   final bool register;
-  final VoidCallback onBack;
+  final VoidCallback? onBack;
   final VoidCallback onSwitch;
 
   @override
@@ -251,19 +251,19 @@ class _AuthFormState extends State<AuthForm> {
                             CrossAxisAlignment.stretch,
 
                         children: [
-                          Align(
-                            alignment: Alignment.centerLeft,
+                          if (widget.onBack != null)
+                            Align(
+                              alignment: Alignment.centerLeft,
 
-                            child: IconButton(
-                              onPressed:
-                                  busy ? null : widget.onBack,
+                              child: IconButton(
+                                onPressed: busy ? null : widget.onBack,
 
-                              icon: const Icon(
-                                Icons.arrow_back,
-                                color: darkGreen,
+                                icon: const Icon(
+                                  Icons.arrow_back,
+                                  color: darkGreen,
+                                ),
                               ),
                             ),
-                          ),
 
                           Text(
                             widget.register

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'diagnostic_page.dart';
 import 'image_service.dart';
 
 class PreviewScreen extends StatelessWidget {
@@ -25,9 +26,14 @@ class PreviewScreen extends StatelessWidget {
           ),
           ElevatedButton(
             onPressed: () {
-              // TODO : envoyer image.forAi au module IA
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Image prête pour l\'IA')),
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => DiagnosticPage(
+                    imageBytes: image.original,
+                    imageFloue: image.blurry,
+                  ),
+                ),
               );
             },
             child: const Text('Analyser'),

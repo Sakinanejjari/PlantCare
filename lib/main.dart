@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'auth_provider.dart';
-import 'acceuil_page.dart';
 import 'auth_page.dart';
 import 'plant_care_home.dart';
 import 'conseils_page.dart';
@@ -37,7 +36,7 @@ class AuthGate extends StatefulWidget {
 }
 
 class _AuthGateState extends State<AuthGate> {
-  bool? register;
+  bool register = false;
 
   void message(BuildContext context, String title) {
     ScaffoldMessenger.of(context).showSnackBar(
@@ -68,47 +67,106 @@ class _AuthGateState extends State<AuthGate> {
               final logout = await showDialog<bool>(
                 context: context,
                 builder: (context) => AlertDialog(
-                  title: const Text('Profil'),
+                  title: const Row(
+                    children: [
+                      CircleAvatar(
+                        backgroundColor: Color(0xFFE5F2D9),
+                        child: Icon(Icons.person, color: Color(0xFF237600)),
+                      ),
+                      SizedBox(width: 12),
+                      Text('Profil'),
+                    ],
+                  ),
+                  content: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        leading: const Icon(
+                          Icons.badge_outlined,
+                          color: Color(0xFF237600),
+                        ),
+                        title: const Text(
+                          'Nom',
+                          style: TextStyle(fontSize: 12, color: Colors.grey),
+                        ),
+                        subtitle: Text(
+                          auth.nom ?? 'Non renseigné',
+                          style: const TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        leading: const Icon(
+                          Icons.email_outlined,
+                          color: Color(0xFF237600),
+                        ),
+                        title: const Text(
+                          'E-mail',
+                          style: TextStyle(fontSize: 12, color: Colors.grey),
+                        ),
+                        subtitle: Text(
+                          auth.email ?? 'Non renseigné',
+                          style: const TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        leading: const Icon(
+                          Icons.cake_outlined,
+                          color: Color(0xFF237600),
+                        ),
+                        title: const Text(
+                          'Date de naissance',
+                          style: TextStyle(fontSize: 12, color: Colors.grey),
+                        ),
+                        subtitle: Text(
+                          auth.dateNaissance ?? 'Non renseignée',
+                          style: const TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                   actions: [
                     TextButton(
                       onPressed: () => Navigator.pop(context, false),
                       child: const Text('Annuler'),
                     ),
-                    TextButton(
+                    FilledButton.icon(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: const Color(0xFF237600),
+                      ),
                       onPressed: () => Navigator.pop(context, true),
-                      child: const Text('Déconnexion'),
+                      icon: const Icon(Icons.logout, size: 18),
+                      label: const Text('Déconnexion'),
                     ),
                   ],
                 ),
               );
 
               if (logout == true && mounted) {
-                setState(() => register = null);
+                setState(() => register = false);
                 await auth.deconnexion();
               }
             },
           );
         }
 
-        if (register != null) {
-          return AuthForm(
-            key: ValueKey(register),
-            register: register!,
-            onBack: () {
-              setState(() => register = null);
-            },
-            onSwitch: () {
-              setState(() => register = !register!);
-            },
-          );
-        }
-
-        return AccueilPage(
-          onRegister: () {
-            setState(() => register = true);
-          },
-          onLogin: () {
-            setState(() => register = false);
+        return AuthForm(
+          key: ValueKey(register),
+          register: register,
+          onSwitch: () {
+            setState(() => register = !register);
           },
         );
       },

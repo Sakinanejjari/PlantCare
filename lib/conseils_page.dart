@@ -17,10 +17,36 @@ class _ConseilsPageState extends State<ConseilsPage> {
   static const fond = Color(0xFFF5F8F2);
   static const vertClair = Color(0xFFE5F2D9);
 
-  // Images des plantes (nom de la plante -> image)
+  // Images et style visuel des plantes
   static const _images = {
     'Tomate': 'assets/tomate.png',
     'Pomme de terre': 'assets/poTerre.png',
+  };
+
+  static const _iconesPlantes = <String, IconData>{
+    'Tomate': Icons.eco,
+    'Pomme de terre': Icons.grass,
+    'Pommier': Icons.park_outlined,
+    'Cerisier': Icons.local_florist_outlined,
+    'Maïs': Icons.grain,
+    'Vigne': Icons.spa_outlined,
+    'Agrumes': Icons.wb_sunny_outlined,
+    'Pêcher': Icons.nature_outlined,
+    'Poivron': Icons.energy_savings_leaf_outlined,
+    'Courge': Icons.yard_outlined,
+    'Fraise': Icons.favorite_outline,
+  };
+
+  static const _couleursPlantes = <String, List<Color>>{
+    'Pommier': [Color(0xFFDCFCE7), Color(0xFF86EFAC)],
+    'Cerisier': [Color(0xFFFCE7F3), Color(0xFFF9A8D4)],
+    'Maïs': [Color(0xFFFEF9C3), Color(0xFFFDE047)],
+    'Vigne': [Color(0xFFF3E8FF), Color(0xFFD8B4FE)],
+    'Agrumes': [Color(0xFFFFEDD5), Color(0xFFFDBA74)],
+    'Pêcher': [Color(0xFFFFE4E6), Color(0xFFFDA4AF)],
+    'Poivron': [Color(0xFFECFCCB), Color(0xFFBEF264)],
+    'Courge': [Color(0xFFFEF3C7), Color(0xFFFCD34D)],
+    'Fraise': [Color(0xFFFEE2E2), Color(0xFFFCA5A5)],
   };
 
   final _recherche = TextEditingController();
@@ -194,21 +220,54 @@ class _ConseilsPageState extends State<ConseilsPage> {
       children: [
         // Affichage des plantes
         if (_plante == null && plantes.isNotEmpty) ...[
-          _titre('Explorez vos plantes'),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              _titre('Explorez vos plantes'),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(
+                  color: vertClair,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Text(
+                  '${plantes.length} plantes • ${_maladies.length} fiches',
+                  style: const TextStyle(
+                    color: vertFonce,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
+          ),
 
           const SizedBox(height: 12),
 
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              for (final nom in plantes)
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.all(5),
-                    child: _cartePlante(nom, _images[nom]),
-                  ),
-                ),
-            ],
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final colonnes = constraints.maxWidth >= 600 ? 3 : 2;
+              const espace = 12.0;
+              final largeurCarte =
+                  (constraints.maxWidth - espace * (colonnes - 1)) / colonnes;
+
+              return Wrap(
+                spacing: espace,
+                runSpacing: espace,
+                children: [
+                  for (final nom in plantes)
+                    SizedBox(
+                      width: largeurCarte,
+                      child: _cartePlante(
+                        nom,
+                        _images[nom],
+                        _maladies.where((m) => m.plante == nom).length,
+                      ),
+                    ),
+                ],
+              );
+            },
           ),
         ],
 
@@ -387,26 +446,45 @@ class _ConseilsPageState extends State<ConseilsPage> {
   }
 
   // Carte d'une plante
-  Widget _cartePlante(String nom, String? image) {
-    const imageParDefaut = ColoredBox(
-      color: vertClair,
+  Widget _cartePlante(String nom, String? image, int nbMaladies) {
+    final couleurs = _couleursPlantes[nom] ??
+        const [Color(0xFFE5F2D9), Color(0xFFC8E6B0)];
+    final icone = _iconesPlantes[nom] ?? Icons.eco_outlined;
+
+    final imageParDefaut = DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: couleurs,
+        ),
+      ),
       child: Center(
-        child: Icon(
-          Icons.eco,
-          color: vert,
-          size: 45,
+        child: Container(
+          width: 64,
+          height: 64,
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.72),
+            shape: BoxShape.circle,
+          ),
+          child: Icon(
+            icone,
+            color: vertFonce,
+            size: 32,
+          ),
         ),
       ),
     );
 
     return Card(
       color: Colors.white,
-      elevation: 2,
+      elevation: 0,
       margin: EdgeInsets.zero,
       clipBehavior: Clip.antiAlias,
 
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(16),
+        side: const BorderSide(color: Color(0xFFE4EBDD)),
       ),
 
       child: InkWell(
@@ -416,7 +494,7 @@ class _ConseilsPageState extends State<ConseilsPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             AspectRatio(
-              aspectRatio: 1.5,
+              aspectRatio: 1.55,
               child: image == null
                   ? imageParDefaut
                   : Image.asset(
@@ -429,26 +507,46 @@ class _ConseilsPageState extends State<ConseilsPage> {
             ),
 
             Padding(
-              padding: const EdgeInsets.all(12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              padding: const EdgeInsets.all(13),
+              child: Row(
                 children: [
-                  Text(
-                    nom,
-                    style: const TextStyle(
-                      color: vertFonce,
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          nom,
+                          style: const TextStyle(
+                            color: vertFonce,
+                            fontSize: 15,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          nbMaladies > 1
+                              ? '$nbMaladies maladies'
+                              : '$nbMaladies maladie',
+                          style: const TextStyle(
+                            color: Colors.grey,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-
-                  const SizedBox(height: 5),
-
-                  const Text(
-                    'Conseils de prévention',
-                    style: TextStyle(
-                      color: Colors.grey,
-                      fontSize: 12,
+                  Container(
+                    padding: const EdgeInsets.all(6),
+                    decoration: const BoxDecoration(
+                      color: vertClair,
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(
+                      Icons.arrow_forward_ios_rounded,
+                      size: 12,
+                      color: vert,
                     ),
                   ),
                 ],

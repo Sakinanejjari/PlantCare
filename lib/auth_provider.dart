@@ -14,8 +14,14 @@ class AuthProvider extends ChangeNotifier {
 
   final _preferences = SharedPreferencesAsync();
   int? _userId;
+  String? _nom;
+  String? _email;
+  String? _dateNaissance;
 
   bool get isConnected => _userId != null;
+  String? get nom => _nom;
+  String? get email => _email;
+  String? get dateNaissance => _dateNaissance;
 
   Future<void> lancement() async {
     final id = await _preferences.getInt(_sessionKey);
@@ -24,7 +30,7 @@ class AuthProvider extends ChangeNotifier {
     final db = await PlantData.instance.database;
     final users = await db.query(
       'users',
-      columns: ['id'],
+      columns: ['id', 'nom', 'gmail', 'date_naissance'],
       where: 'id = ?',
       whereArgs: [id],
       limit: 1,
@@ -35,7 +41,11 @@ class AuthProvider extends ChangeNotifier {
       return;
     }
 
+    final user = users.single;
     _userId = id;
+    _nom = user['nom'] as String?;
+    _email = user['gmail'] as String?;
+    _dateNaissance = user['date_naissance'] as String?;
     notifyListeners();
   }
 
@@ -67,7 +77,12 @@ class AuthProvider extends ChangeNotifier {
       rethrow;
     }
 
-    await _connecter(id);
+    await _connecter(
+      id,
+      nom: nom.trim(),
+      email: email.trim().toLowerCase(),
+      dateNaissance: dateNaissance.toIso8601String().split('T').first,
+    );
     return null;
   }
 
@@ -78,7 +93,7 @@ class AuthProvider extends ChangeNotifier {
     final db = await PlantData.instance.database;
     final users = await db.query(
       'users',
-      columns: ['id', 'password'],
+      columns: ['id', 'nom', 'gmail', 'password', 'date_naissance'],
       where: 'gmail = ?',
       whereArgs: [email.trim().toLowerCase()],
       limit: 1,
@@ -91,19 +106,35 @@ class AuthProvider extends ChangeNotifier {
       return invalid;
     }
 
-    await _connecter(user['id'] as int);
+    await _connecter(
+      user['id'] as int,
+      nom: user['nom'] as String?,
+      email: user['gmail'] as String?,
+      dateNaissance: user['date_naissance'] as String?,
+    );
     return null;
   }
 
-  Future<void> _connecter(int id) async {
+  Future<void> _connecter(
+    int id, {
+    String? nom,
+    String? email,
+    String? dateNaissance,
+  }) async {
     await _preferences.setInt(_sessionKey, id);
     _userId = id;
+    _nom = nom;
+    _email = email;
+    _dateNaissance = dateNaissance;
     notifyListeners();
   }
 
   Future<void> deconnexion() async {
     await _preferences.remove(_sessionKey);
     _userId = null;
+    _nom = null;
+    _email = null;
+    _dateNaissance = null;
     notifyListeners();
   }
 }

@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "fiches": [
     {
       "id": "tomate_alternariose",
@@ -161,6 +161,866 @@
       "hygiene": "",
       "prevention": "",
       "source": "",
+      "image_illustrative": null
+    },
+    {
+      "id": "pomme_tavelure",
+      "classe_modele": "Apple___Apple_scab",
+      "nom_maladie": "Tavelure du pommier",
+      "plante": "Pommier",
+      "saine": false,
+      "description": "Maladie fongique (Venturia inaequalis) très fréquente au printemps par temps humide, provoquant des taches veloutées sur les feuilles et les fruits.",
+      "symptomes": [
+        "Taches vert olive à brun noirâtre à aspect velouté sur les feuilles",
+        "Déformation ou jaunissement et chute précoce des feuilles",
+        "Lésions liégeuses sombres sur les jeunes fruits"
+      ],
+      "causes": [
+        "Champignon Venturia inaequalis hivernant dans les feuilles tombées",
+        "Pluies printanières et humidité prolongée",
+        "Couronne d’arbre dense retenant l’humidité"
+      ],
+      "traitement": [
+        "Ramasser et détruire les feuilles tombées en automne",
+        "Appliquer un traitement fongicide adapté si recommandé localement",
+        "Tailler pour améliorer l’aération de la ramure"
+      ],
+      "arrosage": "Évitez l’arrosage par aspersion sur le feuillage.",
+      "entretien": "Taillez régulièrement les branches pour favoriser la lumière et la circulation d’air.",
+      "surveillance": "Inspectez les jeunes feuilles dès le débourrement au printemps.",
+      "hygiene": "Ne laissez pas les feuilles infectées au pied de l’arbre.",
+      "prevention": "Privilégiez des variétés de pommier résistantes à la tavelure.",
+      "source": "Université du Minnesota",
+      "image_illustrative": null
+    },
+    {
+      "id": "pomme_pourriture_noire",
+      "classe_modele": "Apple___Black_rot",
+      "nom_maladie": "Pourriture noire (Black rot)",
+      "plante": "Pommier",
+      "saine": false,
+      "description": "Infection fongique causée par Botryosphaeria obtusa touchant les feuilles, les fruits et parfois l’écorce des rameaux.",
+      "symptomes": [
+        "Petites taches violacées évoluant vers des taches brunes dites en œil de grenouille",
+        "Jaunissement puis chute prématurée des feuilles atteintes",
+        "Pourriture ferme brune puis noire avec anneaux sur les fruits"
+      ],
+      "causes": [
+        "Champignon Botryosphaeria obtusa présent dans les fruits momifiés et chancres",
+        "Temps chaud et humide",
+        "Blessures sur les branches ou les fruits"
+      ],
+      "traitement": [
+        "Retirer les fruits momifiés et tailler les rameaux chancreux",
+        "Détruire les bois morts à proximité du verger",
+        "Consulter un spécialiste agricole pour un programme fongicide adapté"
+      ],
+      "arrosage": "Arrosez au niveau du sol sans mouiller le feuillage.",
+      "entretien": "Éliminez les bois morts et maintenez une bonne vigueur de l’arbre.",
+      "surveillance": "Contrôlez les rameaux et le feuillage après la floraison.",
+      "hygiene": "Désinfectez les sécateurs entre chaque coupe de bois malade.",
+      "prevention": "Supprimez systématiquement les fruits restés sur l’arbre après récolte.",
+      "source": "Penn State Extension",
+      "image_illustrative": null
+    },
+    {
+      "id": "pomme_rouille_grillagée",
+      "classe_modele": "Apple___Cedar_apple_rust",
+      "nom_maladie": "Rouille du pommier",
+      "plante": "Pommier",
+      "saine": false,
+      "description": "Maladie fongique (Gymnosporangium juniperi-virginianae) nécessitant deux hôtes (genévrier et pommier) pour accomplir son cycle.",
+      "symptomes": [
+        "Taches jaune vif à orangé sur la face supérieure des feuilles",
+        "Petits points noirs au centre des taches orangées",
+        "Excroissances tubulaires sous la face inférieure des feuilles"
+      ],
+      "causes": [
+        "Spores issues de galles sur des genévriers voisins au printemps",
+        "Humidité et vent doux au moment du débourrement",
+        "Proximité de genévriers ornementaux ou sauvages"
+      ],
+      "traitement": [
+        "Retirer les galles observées sur les genévriers à proximité en fin d’hiver",
+        "Appliquer un fongicide préventif homologué au printemps si nécessaire",
+        "Supprimer les feuilles très atteintes sur jeunes arbres"
+      ],
+      "arrosage": "Maintenez un arrosage modéré au pied lors des périodes sèches.",
+      "entretien": "Éloignez autant que possible les plantations de pommiers des genévriers.",
+      "surveillance": "Surveillez l’apparition des taches orangées dès le mois de mai.",
+      "hygiene": "Ramassez les feuilles fortement touchées tombées au sol.",
+      "prevention": "Choisissez des variétés de pommier tolérantes à la rouille.",
+      "source": "Université du Minnesota",
+      "image_illustrative": null
+    },
+    {
+      "id": "pomme_saine",
+      "classe_modele": "Apple___healthy",
+      "nom_maladie": "Feuille de pommier saine",
+      "plante": "Pommier",
+      "saine": true,
+      "description": "Aucun signe de maladie n’a été détecté sur cette feuille de pommier.",
+      "symptomes": [],
+      "causes": [],
+      "traitement": [
+        "Aucun traitement nécessaire"
+      ],
+      "arrosage": "",
+      "entretien": "",
+      "surveillance": "Continuez à observer régulièrement le feuillage et l’écorce.",
+      "hygiene": "",
+      "prevention": "",
+      "source": "",
+      "image_illustrative": null
+    },
+    {
+      "id": "myrtille_saine",
+      "classe_modele": "Blueberry___healthy",
+      "nom_maladie": "Feuille de myrtillier saine",
+      "plante": "Myrtille",
+      "saine": true,
+      "description": "Aucun signe de maladie n’a été détecté sur cette feuille de myrtillier.",
+      "symptomes": [],
+      "causes": [],
+      "traitement": [
+        "Aucun traitement nécessaire"
+      ],
+      "arrosage": "",
+      "entretien": "",
+      "surveillance": "Surveillez régulièrement l’état du feuillage et l’acidité du sol.",
+      "hygiene": "",
+      "prevention": "",
+      "source": "",
+      "image_illustrative": null
+    },
+    {
+      "id": "cerise_oidium",
+      "classe_modele": "Cherry___Powdery_mildew",
+      "nom_maladie": "Oïdium du cerisier",
+      "plante": "Cerisier",
+      "saine": false,
+      "description": "Maladie fongique (Podosphaera clandestina) formant un feutrage blanc poudreux sur les jeunes feuilles et les pousses de cerisier.",
+      "symptomes": [
+        "Dépôt poudreux blanchâtre sur les deux faces des feuilles",
+        "Enroulement ou déformation des jeunes feuilles vers le haut",
+        "Ralentissement de la croissance des jeunes rameaux"
+      ],
+      "causes": [
+        "Champignon Podosphaera clandestina",
+        "Temps chaud associé à une humidité nocturne élevée",
+        "Exposition ombragée et feuillage très dense"
+      ],
+      "traitement": [
+        "Supprimer les jeunes pousses fortement recouvertes",
+        "Éviter les excès d’engrais azotés qui favorisent les jeunes pousses tendres",
+        "Appliquer un traitement soufré ou fongicide homologué selon les avis locaux"
+      ],
+      "arrosage": "Arrosez au pied et évitez de mouiller le feuillage en fin de journée.",
+      "entretien": "Taillez pour aérer le centre de l’arbre et laisser pénétrer le soleil.",
+      "surveillance": "Inspectez les extrémités des jeunes rameaux en été.",
+      "hygiene": "Ramassez et éliminez les feuilles malades tombées en automne.",
+      "prevention": "Limitez les pousses tardives et maintenez une taille équilibrée.",
+      "source": "Université de Californie (UC IPM)",
+      "image_illustrative": null
+    },
+    {
+      "id": "cerise_saine",
+      "classe_modele": "Cherry___healthy",
+      "nom_maladie": "Feuille de cerisier saine",
+      "plante": "Cerisier",
+      "saine": true,
+      "description": "Aucun signe de maladie n’a été détecté sur cette feuille de cerisier.",
+      "symptomes": [],
+      "causes": [],
+      "traitement": [
+        "Aucun traitement nécessaire"
+      ],
+      "arrosage": "",
+      "entretien": "",
+      "surveillance": "Continuez à vérifier les jeunes pousses durant le printemps et l’été.",
+      "hygiene": "",
+      "prevention": "",
+      "source": "",
+      "image_illustrative": null
+    },
+    {
+      "id": "mais_cercosporiose",
+      "classe_modele": "Corn___Cercospora_leaf_spot Gray_leaf_spot",
+      "nom_maladie": "Cercosporiose (tache grise du maïs)",
+      "plante": "Maïs",
+      "saine": false,
+      "description": "Maladie fongique (Cercospora zeae-maydis) caractérisée par des lésions rectangulaires grises à brunes limitées par les nervures.",
+      "symptomes": [
+        "Lésions allongées et rectangulaires à bords parallèles aux nervures",
+        "Couleur beige à grise prenant une teinte gris cendré par temps humide",
+        "Dessèchement progressif du feuillage du bas vers le haut"
+      ],
+      "causes": [
+        "Champignon Cercospora zeae-maydis conservé dans les résidus de maïs",
+        "Chaleur et humidité élevée ou rosées persistantes",
+        "Monoculture de maïs sans rotation"
+      ],
+      "traitement": [
+        "Enfouir ou éliminer les résidus de culture après récolte",
+        "En grande culture, demander l’avis d’un conseiller agricole pour un fongicide si le seuil est atteint",
+        "Retirer les feuilles très atteintes sur petite parcelle"
+      ],
+      "arrosage": "Évitez les irrigations prolongées en soirée qui maintiennent l’humidité.",
+      "entretien": "Assurez une densité de semis adaptée pour aérer les rangs.",
+      "surveillance": "Inspectez les feuilles inférieures avant et pendant la floraison.",
+      "hygiene": "Ne laissez pas les cannes et feuilles malades en surface d’une année sur l’autre.",
+      "prevention": "Pratiquez la rotation des cultures et choisissez des hybrides résistants.",
+      "source": "Université du Minnesota",
+      "image_illustrative": null
+    },
+    {
+      "id": "mais_rouille_commune",
+      "classe_modele": "Corn___Common_rust",
+      "nom_maladie": "Rouille commune du maïs",
+      "plante": "Maïs",
+      "saine": false,
+      "description": "Maladie fongique (Puccinia sorghi) reconnaissable aux petites pustules brun rougeâtre réparties sur les deux faces des feuilles.",
+      "symptomes": [
+        "Pustules ovales brun cannelle à rougeâtre sur les deux faces des feuilles",
+        "Poudre de spores rousses se détachant au toucher",
+        "Jaunissement et dessèchement des feuilles en cas d’attaque sévère"
+      ],
+      "causes": [
+        "Spores de Puccinia sorghi transportées par le vent",
+        "Températures modérées (16–25 °C) et rosée fréquente",
+        "Variétés sensibles plantées tardivement"
+      ],
+      "traitement": [
+        "Souvent modérée, elle nécessite rarement un traitement si l’hybride est tolérant",
+        "Sur variétés sensibles ou maïs doux, demander l’avis d’un technicien agricole",
+        "Éliminer les plants très touchés en petit jardin"
+      ],
+      "arrosage": "Arrosez de préférence tôt le matin pour sécher rapidement le feuillage.",
+      "entretien": "Maintenez une fertilisation équilibrée pour limiter le stress des plants.",
+      "surveillance": "Vérifiez les feuilles supérieures dès l’apparition des premières pustules.",
+      "hygiene": "Éliminez les débris végétaux en fin de saison.",
+      "prevention": "Semez tôt et privilégiez des variétés résistantes à la rouille.",
+      "source": "Université du Minnesota",
+      "image_illustrative": null
+    },
+    {
+      "id": "mais_helminthosporiose",
+      "classe_modele": "Corn___Northern_Leaf_Blight",
+      "nom_maladie": "Helminthosporiose du maïs",
+      "plante": "Maïs",
+      "saine": false,
+      "description": "Maladie fongique (Exserohilum turcicum) formant de grandes taches en forme de cigare sur les feuilles de maïs.",
+      "symptomes": [
+        "Grandes lésions allongées en forme de cigare ou de fuseau (2 à 15 cm)",
+        "Taches vert grisâtre devenant brun clair à gris foncé",
+        "Apparition d’abord sur les feuilles basses puis progression vers l’épi"
+      ],
+      "causes": [
+        "Champignon Exserohilum turcicum survivant dans les résidus de maïs",
+        "Humidité élevée, pluies fréquentes et températures douces",
+        "Absence de rotation culturale"
+      ],
+      "traitement": [
+        "Éliminer ou enfouir les résidus infectés après la récolte",
+        "Consulter un agronome pour évaluer l’intérêt d’un fongicide autour de la floraison",
+        "Écarter les plantes trop serrées sur petite parcelle"
+      ],
+      "arrosage": "Limitez l’arrosage sur le feuillage en période humide.",
+      "entretien": "Respectez l’espacement recommandé entre les rangs.",
+      "surveillance": "Examinez les feuilles basses avant l’apparition des panicules.",
+      "hygiene": "Nettoyez la parcelle après récolte.",
+      "prevention": "Utilisez des hybrides résistants et alternez avec des cultures non hôtes.",
+      "source": "Université Cornell",
+      "image_illustrative": null
+    },
+    {
+      "id": "mais_sain",
+      "classe_modele": "Corn___healthy",
+      "nom_maladie": "Feuille de maïs saine",
+      "plante": "Maïs",
+      "saine": true,
+      "description": "Aucun signe de maladie n’a été détecté sur cette feuille de maïs.",
+      "symptomes": [],
+      "causes": [],
+      "traitement": [
+        "Aucun traitement nécessaire"
+      ],
+      "arrosage": "",
+      "entretien": "",
+      "surveillance": "Continuez à inspecter les feuilles inférieures jusqu’à la maturité.",
+      "hygiene": "",
+      "prevention": "",
+      "source": "",
+      "image_illustrative": null
+    },
+    {
+      "id": "raisin_black_rot",
+      "classe_modele": "Grape___Black_rot",
+      "nom_maladie": "Black rot de la vigne",
+      "plante": "Vigne",
+      "saine": false,
+      "description": "Maladie fongique (Guignardia bidwellii) pouvant causer d’importantes pertes sur feuilles et grappes par temps chaud et pluvieux.",
+      "symptomes": [
+        "Taches circulaires brun rougeâtre bordées d’un liseré foncé sur les feuilles",
+        "Petits points noirs (pycnides) disposés en anneau dans la tache",
+        "Baies brunissantes qui se flétrissent en grains noirs momifiés"
+      ],
+      "causes": [
+        "Champignon Guignardia bidwellii conservé dans les grappes momifiées",
+        "Pluies printanières et températures douces à chaudes",
+        "Feuillage dense empêchant le séchage rapide"
+      ],
+      "traitement": [
+        "Retirer et détruire les baies momifiées et feuilles atteintes",
+        "Effeuiller légèrement la zone des grappes pour aérer",
+        "Consulter un spécialiste viticole pour un fongicide homologué si nécessaire"
+      ],
+      "arrosage": "Évitez l’arrosage sur le feuillage.",
+      "entretien": "Palissez correctement les sarments pour favoriser l’ensoleillement.",
+      "surveillance": "Observez les jeunes feuilles entre la sortie des grappes et la nouaison.",
+      "hygiene": "Supprimez tous les restes de grappes séchées lors de la taille d’hiver.",
+      "prevention": "Entretenez un bon désherbage et une bonne aération du rang.",
+      "source": "Penn State Extension",
+      "image_illustrative": null
+    },
+    {
+      "id": "raisin_esca",
+      "classe_modele": "Grape___Esca_(Black_Measles)",
+      "nom_maladie": "Esca de la vigne",
+      "plante": "Vigne",
+      "saine": false,
+      "description": "Maladie complexe du bois impliquant plusieurs champignons vasculaires, provoquant des décolorations caractéristiques « en peau de tigre » sur les feuilles.",
+      "symptomes": [
+        "Striures jaunes ou rougeâtres entre les nervures (aspect tigré)",
+        "Dessèchement des zones atteintes entre les nervures",
+        "Dans les formes graves, flétrissement brutal d’un bras ou du cep"
+      ],
+      "causes": [
+        "Champignons du bois (Phaeomoniella, Phaeoacremonium, Fomitiporia)",
+        "Pénétration par les plaies de taille",
+        "Stress hydrique ou thermique en été"
+      ],
+      "traitement": [
+        "Aucun traitement fongicide foliaire ne guérit le bois déjà infecté",
+        "Recéper ou supprimer les parties mortes et brûler les bois malades",
+        "Demander l’avis d’un conseiller viticole pour le renouvellement du cep"
+      ],
+      "arrosage": "Évitez les à-coups hydriques importants pendant les fortes chaleurs.",
+      "entretien": "Pratiquez une taille respectant les flux de sève et protégez les grosses plaies.",
+      "surveillance": "Marquez les ceps présentant des symptômes en été pour les gérer à la taille.",
+      "hygiene": "Désinfectez les outils de taille après passage sur un cep atteint.",
+      "prevention": "Taillez par temps sec hors période de pluie pour limiter les contaminations.",
+      "source": "Université de Californie (UC IPM)",
+      "image_illustrative": null
+    },
+    {
+      "id": "raisin_brunissure",
+      "classe_modele": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+      "nom_maladie": "Tache foliaire à Isariopsis",
+      "plante": "Vigne",
+      "saine": false,
+      "description": "Maladie fongique foliaire (Pseudocercospora vitis) touchant surtout les feuilles âgées en fin de saison humide.",
+      "symptomes": [
+        "Taches anguleuses brun foncé à rougeâtres sur les feuilles",
+        "Fusion possible des taches entraînant le dessèchement du limbe",
+        "Chute précoce des feuilles les plus basses"
+      ],
+      "causes": [
+        "Champignon Pseudocercospora vitis conservé dans les feuilles tombées",
+        "Humidité persistante en été ou fin d’été",
+        "Vigne vigoureuse peu aérée"
+      ],
+      "traitement": [
+        "Retirer les feuilles fortement atteintes si la plante est jeune",
+        "Améliorer l’aération du feuillage par palissage",
+        "Appliquer un fongicide homologué uniquement sur recommandation locale"
+      ],
+      "arrosage": "Arrosez au pied sans mouiller le feuillage.",
+      "entretien": "Maîtrisez la vigueur de la vigne et éliminez les gourmands inutiles.",
+      "surveillance": "Vérifiez les feuilles âgées à partir du milieu de l’été.",
+      "hygiene": "Ramassez les feuilles tombées en automne.",
+      "prevention": "Espacez les rameaux et favorisez le séchage rapide après la pluie.",
+      "source": "Penn State Extension",
+      "image_illustrative": null
+    },
+    {
+      "id": "raisin_saine",
+      "classe_modele": "Grape___healthy",
+      "nom_maladie": "Feuille de vigne saine",
+      "plante": "Vigne",
+      "saine": true,
+      "description": "Aucun signe de maladie n’a été détecté sur cette feuille de vigne.",
+      "symptomes": [],
+      "causes": [],
+      "traitement": [
+        "Aucun traitement nécessaire"
+      ],
+      "arrosage": "",
+      "entretien": "",
+      "surveillance": "Continuez à observer régulièrement les feuilles et les grappes.",
+      "hygiene": "",
+      "prevention": "",
+      "source": "",
+      "image_illustrative": null
+    },
+    {
+      "id": "orange_hlb",
+      "classe_modele": "Orange___Haunglongbing_(Citrus_greening)",
+      "nom_maladie": "Maladie du dragon jaune (HLB / Citrus greening)",
+      "plante": "Agrumes",
+      "saine": false,
+      "description": "Maladie bactérienne grave des agrumes transmise par les psylles, provoquant un jaunissement asymétrique des feuilles et le dépérissement de l’arbre.",
+      "symptomes": [
+        "Marbrures jaunes asymétriques sur les feuilles (différent d’une carence symétrique)",
+        "Nervures parfois jaunies et épaissies",
+        "Fruits petits, déformés, amers et restant partiellement verts"
+      ],
+      "causes": [
+        "Bactérie Candidatus Liberibacter transmise par les psylles des agrumes",
+        "Greffons contaminés",
+        "Absence de lutte contre l’insecte vecteur"
+      ],
+      "traitement": [
+        "Il n’existe pas de traitement curatif fiable une fois l’arbre infecté",
+        "Contacter immédiatement les services phytosanitaires ou un spécialiste agricole pour confirmation",
+        "Lutter contre les psylles et isoler/arracher les arbres confirmés selon la réglementation locale"
+      ],
+      "arrosage": "Maintenez un arrosage régulier sans excès.",
+      "entretien": "Ne prélevez jamais de greffons sur un arbre suspect.",
+      "surveillance": "Inspectez régulièrement les jeunes pousses pour détecter les psylles.",
+      "hygiene": "Achetez uniquement des plants certifiés indemnes de maladies.",
+      "prevention": "Utilisez du matériel végétal certifié et surveillez les insectes vecteurs.",
+      "source": "Université de Floride (UF/IFAS)",
+      "image_illustrative": null
+    },
+    {
+      "id": "peche_bacteriose",
+      "classe_modele": "Peach___Bacterial_spot",
+      "nom_maladie": "Tache bactérienne du pêcher",
+      "plante": "Pêcher",
+      "saine": false,
+      "description": "Maladie bactérienne (Xanthomonas arboricola pv. pruni) provoquant des taches anguleuses puis des perforations sur les feuilles de pêcher.",
+      "symptomes": [
+        "Petites taches anguleuses vert pâle devenant pourpres à brun foncé",
+        "Chute du centre des taches donnant un aspect criblé (« trou de plomb »)",
+        "Jaunissement et chute précoce des feuilles atteintes"
+      ],
+      "causes": [
+        "Bactérie Xanthomonas arboricola pv. pruni",
+        "Pluies fouettantes, vent et forte humidité au printemps",
+        "Sols sableux et arbres sensibles"
+      ],
+      "traitement": [
+        "Maintenir une fertilisation équilibrée sans excès d’azote",
+        "Éviter l’arrosage par aspersion sur le feuillage",
+        "Demander l’avis d’un technicien agricole pour les traitements homologués au débourrement"
+      ],
+      "arrosage": "Arrosez au goutte-à-goutte ou au pied de l’arbre.",
+      "entretien": "Taillez pour améliorer la circulation de l’air et sécher vite les feuilles.",
+      "surveillance": "Examinez les jeunes feuilles après les épisodes pluvieux venteux.",
+      "hygiene": "Éliminez les rameaux chancreux et les feuilles tombées.",
+      "prevention": "Plantez des variétés de pêcher résistantes ou tolérantes.",
+      "source": "Penn State Extension",
+      "image_illustrative": null
+    },
+    {
+      "id": "peche_saine",
+      "classe_modele": "Peach___healthy",
+      "nom_maladie": "Feuille de pêcher saine",
+      "plante": "Pêcher",
+      "saine": true,
+      "description": "Aucun signe de maladie n’a été détecté sur cette feuille de pêcher.",
+      "symptomes": [],
+      "causes": [],
+      "traitement": [
+        "Aucun traitement nécessaire"
+      ],
+      "arrosage": "",
+      "entretien": "",
+      "surveillance": "Surveillez régulièrement le feuillage après les pluies de printemps.",
+      "hygiene": "",
+      "prevention": "",
+      "source": "",
+      "image_illustrative": null
+    },
+    {
+      "id": "poivron_bacteriose",
+      "classe_modele": "Pepper,_bell___Bacterial_spot",
+      "nom_maladie": "Tache bactérienne du poivron",
+      "plante": "Poivron",
+      "saine": false,
+      "description": "Maladie bactérienne (Xanthomonas spp.) fréquente sur poivron et piment par temps chaud et humide, entraînant taches foliaires et chute des feuilles.",
+      "symptomes": [
+        "Petites taches d’aspect imbibé d’eau devenant brun foncé à noires",
+        "Halo jaune autour des lésions et défoliation importante",
+        "Lésions croûteuses surélevées sur les fruits"
+      ],
+      "causes": [
+        "Bactéries du genre Xanthomonas transmises par semences ou éclaboussures",
+        "Chaleur, pluies ou arrosage par aspersion",
+        "Manipulation des plants quand le feuillage est mouillé"
+      ],
+      "traitement": [
+        "Retirer les feuilles et plants très infectés en début d’attaque",
+        "Éviter de travailler dans la culture lorsque les feuilles sont humides",
+        "Demander l’avis d’un spécialiste agricole pour les solutions cupriques homologuées"
+      ],
+      "arrosage": "Arrosez au pied des plants, jamais sur le feuillage.",
+      "entretien": "Espacez les plants et paillez pour limiter les éclaboussures du sol.",
+      "surveillance": "Contrôlez les jeunes plants dès la reprise après repiquage.",
+      "hygiene": "Désinfectez tuteurs et outils et éliminez les résidus après récolte.",
+      "prevention": "Utilisez des semences certifiées saines et pratiquez une rotation de 2 à 3 ans.",
+      "source": "Université du Minnesota",
+      "image_illustrative": null
+    },
+    {
+      "id": "poivron_sain",
+      "classe_modele": "Pepper,_bell___healthy",
+      "nom_maladie": "Feuille de poivron saine",
+      "plante": "Poivron",
+      "saine": true,
+      "description": "Aucun signe de maladie n’a été détecté sur cette feuille de poivron.",
+      "symptomes": [],
+      "causes": [],
+      "traitement": [
+        "Aucun traitement nécessaire"
+      ],
+      "arrosage": "",
+      "entretien": "",
+      "surveillance": "Poursuivez l’observation régulière des feuilles et des tiges.",
+      "hygiene": "",
+      "prevention": "",
+      "source": "",
+      "image_illustrative": null
+    },
+    {
+      "id": "framboise_saine",
+      "classe_modele": "Raspberry___healthy",
+      "nom_maladie": "Feuille de framboisier saine",
+      "plante": "Framboise",
+      "saine": true,
+      "description": "Aucun signe de maladie n’a été détecté sur cette feuille de framboisier.",
+      "symptomes": [],
+      "causes": [],
+      "traitement": [
+        "Aucun traitement nécessaire"
+      ],
+      "arrosage": "",
+      "entretien": "",
+      "surveillance": "Surveillez régulièrement l’aération et les jeunes cannes.",
+      "hygiene": "",
+      "prevention": "",
+      "source": "",
+      "image_illustrative": null
+    },
+    {
+      "id": "soja_sain",
+      "classe_modele": "Soybean___healthy",
+      "nom_maladie": "Feuille de soja saine",
+      "plante": "Soja",
+      "saine": true,
+      "description": "Aucun signe de maladie n’a été détecté sur cette feuille de soja.",
+      "symptomes": [],
+      "causes": [],
+      "traitement": [
+        "Aucun traitement nécessaire"
+      ],
+      "arrosage": "",
+      "entretien": "",
+      "surveillance": "Continuez la surveillance régulière de la culture.",
+      "hygiene": "",
+      "prevention": "",
+      "source": "",
+      "image_illustrative": null
+    },
+    {
+      "id": "courge_oidium",
+      "classe_modele": "Squash___Powdery_mildew",
+      "nom_maladie": "Oïdium des cucurbitacées",
+      "plante": "Courge",
+      "saine": false,
+      "description": "Maladie fongique (Podosphaera xanthii) formant un duvet farineux blanc très visible sur les feuilles de courges, courgettes et potirons.",
+      "symptomes": [
+        "Taches poudreuses blanches sur la face supérieure puis inférieure des feuilles",
+        "Jaunissement puis dessèchement prématuré des feuilles âgées",
+        "Diminution du calibre et de la qualité des fruits"
+      ],
+      "causes": [
+        "Champignon Podosphaera xanthii propagé par le vent",
+        "Humidité relative élevée et temps doux sans pluie battante",
+        "Feuillage dense et ombragé"
+      ],
+      "traitement": [
+        "Couper et jeter les premières feuilles fortement blanchies (hors compost)",
+        "Appliquer un traitement soufré ou fongicide homologué dès les premiers symptômes",
+        "Demander conseil à un technicien agricole en cas de propagation rapide"
+      ],
+      "arrosage": "Arrosez régulièrement au pied sans mouiller les feuilles.",
+      "entretien": "Espacez suffisamment les plants pour laisser circuler l’air.",
+      "surveillance": "Examinez les vieilles feuilles à la base des plants dès le milieu de l’été.",
+      "hygiene": "Retirez les fanes en fin de culture.",
+      "prevention": "Choisissez des variétés résistantes à l’oïdium.",
+      "source": "Université du Connecticut",
+      "image_illustrative": null
+    },
+    {
+      "id": "fraise_brulure_feuilles",
+      "classe_modele": "Strawberry___Leaf_scorch",
+      "nom_maladie": "Brûlure des feuilles du fraisier",
+      "plante": "Fraise",
+      "saine": false,
+      "description": "Maladie fongique (Diplocarpon earlianum) provoquant de nombreuses taches pourpres qui finissent par brûler et dessécher les feuilles.",
+      "symptomes": [
+        "Petites taches irrégulières violet foncé à pourpres sur le dessus des feuilles",
+        "Fusion des taches donnant au bord des feuilles un aspect roussi ou brûlé",
+        "Dessèchement progressif des feuilles fortement atteintes"
+      ],
+      "causes": [
+        "Champignon Diplocarpon earlianum survivant sur les vieilles feuilles",
+        "Humidité prolongée, pluies et arrosages sur le feuillage",
+        "Massifs de fraisiers trop denses"
+      ],
+      "traitement": [
+        "Supprimer les feuilles âgées et très tachées après la récolte",
+        "Renouveler la plantation si les touffes sont trop âgées ou serrées",
+        "Appliquer un fongicide homologué uniquement si recommandé localement"
+      ],
+      "arrosage": "Privilégiez le goutte-à-goutte au pied plutôt que l’aspersion.",
+      "entretien": "Paillez le sol et aérez les rangs de fraisiers.",
+      "surveillance": "Inspectez régulièrement les feuilles au printemps et après la récolte.",
+      "hygiene": "Éliminez les débris foliaires en fin de saison.",
+      "prevention": "Plantez des fraisiers certifiés sains et résistants.",
+      "source": "Université du Minnesota",
+      "image_illustrative": null
+    },
+    {
+      "id": "fraise_saine",
+      "classe_modele": "Strawberry___healthy",
+      "nom_maladie": "Feuille de fraisier saine",
+      "plante": "Fraise",
+      "saine": true,
+      "description": "Aucun signe de maladie n’a été détecté sur cette feuille de fraisier.",
+      "symptomes": [],
+      "causes": [],
+      "traitement": [
+        "Aucun traitement nécessaire"
+      ],
+      "arrosage": "",
+      "entretien": "",
+      "surveillance": "Continuez à vérifier l’état du feuillage après les périodes humides.",
+      "hygiene": "",
+      "prevention": "",
+      "source": "",
+      "image_illustrative": null
+    },
+    {
+      "id": "tomate_bacteriose",
+      "classe_modele": "Tomato___Bacterial_spot",
+      "nom_maladie": "Tache bactérienne de la tomate",
+      "plante": "Tomate",
+      "saine": false,
+      "description": "Maladie bactérienne (Xanthomonas spp.) causant de petites lésions sombres sur les feuilles, les tiges et les fruits de tomate.",
+      "symptomes": [
+        "Petites taches sombres d’aspect graisseux sur les feuilles",
+        "Jaunissement autour des taches et chute des feuilles atteintes",
+        "Petites lésions rugueuses en relief sur les fruits verts"
+      ],
+      "causes": [
+        "Bactéries Xanthomonas introduites par semences ou plants contaminés",
+        "Temps chaud, humide et éclaboussures de pluie ou d’arrosage",
+        "Contact avec le feuillage mouillé"
+      ],
+      "traitement": [
+        "Retirer les feuilles les plus atteintes dès l’apparition",
+        "Éviter de tailler ou manipuler les plants quand ils sont mouillés",
+        "Consulter un spécialiste agricole pour l’usage éventuel de traitements cupriques homologués"
+      ],
+      "arrosage": "Arrosez uniquement au pied sans mouiller le feuillage.",
+      "entretien": "Paillez le sol et tuteurez les plants pour limiter les projections de terre.",
+      "surveillance": "Inspectez le bas des plants après les pluies chaudes.",
+      "hygiene": "Désinfectez les outils et retirez les résidus en fin de culture.",
+      "prevention": "Utilisez des semences saines et alternez les cultures de Solanacées.",
+      "source": "Université du Minnesota",
+      "image_illustrative": null
+    },
+    {
+      "id": "tomate_cladosporiose",
+      "classe_modele": "Tomato___Leaf_Mold",
+      "nom_maladie": "Cladosporiose (moisissure olive)",
+      "plante": "Tomate",
+      "saine": false,
+      "description": "Maladie fongique (Passalora fulva) très courante sous serre ou tunnel quand l’humidité dépasse 85 %, formant un duvet olive sous les feuilles.",
+      "symptomes": [
+        "Taches jaune pâle mal délimitées sur la face supérieure des feuilles",
+        "Duvet velouté vert olive à violacé sur la face inférieure",
+        "Enroulement, dessèchement puis chute des feuilles atteintes"
+      ],
+      "causes": [
+        "Champignon Passalora fulva",
+        "Forte humidité atmosphérique (> 85 %) et manque de ventilation sous abri",
+        "Plantation trop serrée"
+      ],
+      "traitement": [
+        "Aérer abondamment les serres et tunnels dès le matin",
+        "Supprimer les feuilles basses atteintes et les détruire",
+        "Demander l’avis d’un spécialiste si un fongicide homologué est nécessaire"
+      ],
+      "arrosage": "Arrosez le matin au goutte-à-goutte pour éviter la condensation nocturne.",
+      "entretien": "Effeuillez modérément la base des plants pour faciliter le passage de l’air.",
+      "surveillance": "Observez le revers des feuilles dans les zones peu ventilées.",
+      "hygiene": "Nettoyez et désinfectez la serre après la récolte.",
+      "prevention": "Choisissez des variétés résistantes et maintenez l’hygrométrie maîtrisée.",
+      "source": "Université du Minnesota",
+      "image_illustrative": null
+    },
+    {
+      "id": "tomate_septoriose",
+      "classe_modele": "Tomato___Septoria_leaf_spot",
+      "nom_maladie": "Septoriose de la tomate",
+      "plante": "Tomate",
+      "saine": false,
+      "description": "Maladie fongique (Septoria lycopersici) provoquant de nombreuses petites taches circulaires à centre gris sur les feuilles inférieures.",
+      "symptomes": [
+        "Nombreuses petites taches circulaires (2–3 mm) à bord brun et centre gris clair",
+        "Petits points noirs visibles au centre des taches âgées",
+        "Jaunissement rapide puis chute des feuilles du bas vers le haut"
+      ],
+      "causes": [
+        "Champignon Septoria lycopersici présent sur les débris végétaux ou mauvaises herbes",
+        "Éclaboussures d’eau sur le feuillage par temps doux et humide",
+        "Absence de paillage"
+      ],
+      "traitement": [
+        "Retirer et détruire les feuilles basses dès les premières taches",
+        "Pailler immédiatement le sol pour bloquer les éclaboussures",
+        "Appliquer un fongicide homologué selon les recommandations locales si nécessaire"
+      ],
+      "arrosage": "Arrosez au pied et évitez de mouiller le bas du feuillage.",
+      "entretien": "Tuteurez et espacez les plants pour un séchage rapide.",
+      "surveillance": "Vérifiez chaque semaine les feuilles les plus proches du sol.",
+      "hygiene": "Ne compostez pas les feuilles atteintes et désherbez les Solanacées sauvages.",
+      "prevention": "Pratiquez une rotation de 3 ans sans tomate ni pomme de terre.",
+      "source": "Université du Minnesota",
+      "image_illustrative": null
+    },
+    {
+      "id": "tomate_acariens",
+      "classe_modele": "Tomato___Spider_mites Two-spotted_spider_mite",
+      "nom_maladie": "Acariens (tétranyque tisserand)",
+      "plante": "Tomate",
+      "saine": false,
+      "description": "Infestation par de minuscules acariens (Tetranychus urticae) piquant les feuilles par temps chaud et sec, provoquant mouchetures et fines toiles.",
+      "symptomes": [
+        "Fines mouchetures jaune pâle ou argentées sur le dessus des feuilles",
+        "Feuilles prenant un aspect bronzé ou desséché",
+        "Fines toiles soyeuses et minuscules points mobiles sous les feuilles"
+      ],
+      "causes": [
+        "Pullulation de Tetranychus urticae par temps chaud, sec et poussiéreux",
+        "Stress hydrique des plants",
+        "Disparition des auxiliaires naturels suite à certains insecticides"
+      ],
+      "traitement": [
+        "Retirer les feuilles très infestées",
+        "Rincer doucement le revers des feuilles à l’eau claire pour réduire les acariens",
+        "Utiliser des solutions homologuées (savon insecticide / auxiliaires) sur avis d’un spécialiste"
+      ],
+      "arrosage": "Évitez le stress hydrique en maintenant un arrosage régulier au pied.",
+      "entretien": "Limitez la poussière autour des plants et préservez les prédateurs naturels.",
+      "surveillance": "Inspectez le revers des feuilles avec attention par temps chaud et sec.",
+      "hygiene": "Éliminez les débris fortement infestés hors de la parcelle.",
+      "prevention": "Maintenez une bonne hygrométrie sous abri et surveillez dès les premières chaleurs.",
+      "source": "Université de Californie (UC IPM)",
+      "image_illustrative": null
+    },
+    {
+      "id": "tomate_corynesporiose",
+      "classe_modele": "Tomato___Target_Spot",
+      "nom_maladie": "Tache cible (Corynesporiose)",
+      "plante": "Tomate",
+      "saine": false,
+      "description": "Maladie fongique (Corynespora cassiicola) formant des lésions concentriques brunes sur les feuilles, les tiges et parfois les fruits.",
+      "symptomes": [
+        "Taches brunes arrondies présentant des anneaux concentriques nets",
+        "Halo jaune autour des lésions et perforation possible du centre",
+        "Lésions brun foncé enfoncées sur les fruits mûrs ou verts"
+      ],
+      "causes": [
+        "Champignon Corynespora cassiicola",
+        "Forte humidité et températures chaudes (20–30 °C)",
+        "Feuillage dense restant humide longtemps"
+      ],
+      "traitement": [
+        "Supprimer et détruire les feuilles malades du bas de la plante",
+        "Améliorer la ventilation autour des plants",
+        "Consulter un spécialiste agricole pour un fongicide homologué si l’attaque s’étend"
+      ],
+      "arrosage": "Arrosez tôt le matin au pied des plants.",
+      "entretien": "Espacez les plants et retirez les gourmands excessifs.",
+      "surveillance": "Surveillez les feuilles inférieures en période chaude et humide.",
+      "hygiene": "Éliminez les résidus de tomates après la récolte.",
+      "prevention": "Alternez les cultures et utilisez des plants sains.",
+      "source": "Université de Floride (UF/IFAS)",
+      "image_illustrative": null
+    },
+    {
+      "id": "tomate_tylcv",
+      "classe_modele": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "nom_maladie": "Virus de l’enroulement foliaire jaune (TYLCV)",
+      "plante": "Tomate",
+      "saine": false,
+      "description": "Maladie virale transmise par l’aleurode (mouche blanche Bemisia tabaci), provoquant un fort rabougrissement et l’enroulement des jeunes feuilles.",
+      "symptomes": [
+        "Enroulement vers le haut des bords des feuilles (en forme de cuillère)",
+        "Jaunissement prononcé des bordures et entre les nervures",
+        "Plants rabougris à entre-nœuds courts et chute des fleurs"
+      ],
+      "causes": [
+        "Virus TYLCV transmis par les aleurodes (mouches blanches)",
+        "Introduction de plants infectés",
+        "Présence de mauvaises herbes réservoirs du virus"
+      ],
+      "traitement": [
+        "Aucun traitement chimique ne guérit une plante déjà infectée par le virus",
+        "Arracher et détruire rapidement les plants atteints pour protéger les autres",
+        "Maîtriser les populations d’aleurodes avec l’avis d’un conseiller agricole"
+      ],
+      "arrosage": "Maintenez des soins normaux sur les plants sains voisins.",
+      "entretien": "Installez des filets anti-insectes sous abri pour bloquer les aleurodes.",
+      "surveillance": "Surveillez la présence de mouches blanches au revers des jeunes feuilles.",
+      "hygiene": "Désherbez les abords et éliminez immédiatement les plants virosés.",
+      "prevention": "Choisissez des variétés tolérantes au TYLCV et des plants indemnes.",
+      "source": "Université de Californie (UC IPM)",
+      "image_illustrative": null
+    },
+    {
+      "id": "tomate_mosaique",
+      "classe_modele": "Tomato___Tomato_mosaic_virus",
+      "nom_maladie": "Virus de la mosaïque de la tomate (ToMV)",
+      "plante": "Tomate",
+      "saine": false,
+      "description": "Maladie virale très contagieuse transmise par contact mécanique (mains, outils, tuteurs) provoquant des marbrures vert clair et vert foncé.",
+      "symptomes": [
+        "Mosaïque alternant zones vert clair et vert foncé sur le limbe",
+        "Déformation ou aspect filiforme (« feuille de fougère ») des jeunes feuilles",
+        "Réduction de la croissance et parfois taches internes sur les fruits"
+      ],
+      "causes": [
+        "Tobamovirus très stable persistant sur outils, tuteurs et débris secs",
+        "Transmission mécanique lors de la taille ou du palissage",
+        "Semences contaminées"
+      ],
+      "traitement": [
+        "Il n’existe pas de traitement curatif contre ce virus",
+        "Isoler puis retirer les plants symptomatiques en évitant de toucher les autres",
+        "Consulter un spécialiste agricole en cas d’atteinte généralisée"
+      ],
+      "arrosage": "Arrosez sans éclabousser ni manipuler inutilement les plants.",
+      "entretien": "Manipulez toujours les plants sains avant les plants suspects.",
+      "surveillance": "Inspectez les jeunes pousses avant toute opération d’effeuillage ou de taille.",
+      "hygiene": "Lavez-vous les mains au savon et désinfectez sécateurs et tuteurs.",
+      "prevention": "Utilisez des semences certifiées et des variétés résistantes au ToMV.",
+      "source": "Université du Minnesota",
       "image_illustrative": null
     }
   ]

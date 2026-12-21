@@ -498,26 +498,27 @@ class PlantCareHome extends StatelessWidget {
       action,
       principal
           ? const [
-              Color(0xFF75C83D),
-              Color(0xFF347E1B),
+              Color(0xFF4CA11A),
+              Color(0xFF28730B),
               vert,
             ]
           : const [
               Colors.white,
+              Color(0xFFF6FBF0),
               pale,
-              Color(0xFFE7F8CB),
             ],
       FittedBox(
         fit: BoxFit.scaleDown,
         child: Row(
           children: [
-            Icon(icon, color: color, size: 32),
+            Icon(icon, color: color, size: 30),
             const SizedBox(width: 10),
-            _text(texte, 27, color, true),
+            _text(texte, 25, color, true),
           ],
         ),
       ),
-      border: principal ? vert : pale,
+      border: principal ? vert : const Color(0xFFCDE3B7),
+      reflet: principal,
     );
   }
 
@@ -528,12 +529,20 @@ class PlantCareHome extends StatelessWidget {
     Widget child, {
     double height = 80,
     Color border = vert,
+    bool reflet = false,
   }) {
     return Container(
       height: height,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(45),
         border: Border.all(color: border, width: 1.5),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x1407351C),
+            blurRadius: 16,
+            offset: Offset(0, 6),
+          ),
+        ],
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
@@ -544,25 +553,26 @@ class PlantCareHome extends StatelessWidget {
         borderRadius: BorderRadius.circular(45),
         child: Stack(
           children: [
-            Positioned(
-              top: 2,
-              left: 15,
-              right: 15,
-              child: Container(
-                height: height * 0.3,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(30),
-                  gradient: const LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      Color(0x55FFFFFF),
-                      Colors.transparent,
-                    ],
+            if (reflet)
+              Positioned(
+                top: 2,
+                left: 18,
+                right: 18,
+                child: Container(
+                  height: height * 0.25,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(30),
+                    gradient: const LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Color(0x33FFFFFF),
+                        Colors.transparent,
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
 
             Positioned.fill(
               child: Material(
