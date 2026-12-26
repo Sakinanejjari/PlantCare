@@ -1,17 +1,27 @@
-# fikra
+# PlantCare AI
 
-A new Flutter project.
+Application mobile intelligente de détection des maladies des plantes (Flutter + TensorFlow Lite).
 
-## Getting Started
+## Tester le projet rapidement (sans rien installer)
 
-This project is a starting point for a Flutter application.
+Le modèle IA (**`assets/modele/plantcare_model.tflite`**, MobileNetV2, 38 classes PlantVillage) et les **38 fiches maladies en français** (**`assets/connaissances/maladies.json`**) sont **directement embarqués** dans le projet.
 
-A few resources to get you started if this is your first Flutter project:
+### Sur Android (téléphone ou émulateur — 100 % hors ligne)
+```bash
+flutter pub get
+flutter run
+```
+Aucune installation Python, aucun serveur externe et aucune connexion Internet ne sont nécessaires.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+### Images de test fournies
+Le dossier **`ml/images_test/`** contient 4 photos de feuilles prêtes à tester :
+- `tomate_saine.jpg`
+- `tomate_mildiou.jpg`
+- `tomate_alternariose.jpg`
+- `pomme_de_terre_alternariose.jpg`
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### Parcours de test
+1. **Connexion / Inscription** (authentification locale SQLite + BCrypt).
+2. **Prendre une photo** (caméra) ou **Importer une image** (galerie).
+3. **Analyser** → affichage du diagnostic, du score de confiance, du Top 3 et de la fiche conseils associée.
+4. **Conseils** → consultation des 38 fiches par plante ou par recherche.
