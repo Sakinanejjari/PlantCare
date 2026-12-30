@@ -25,3 +25,23 @@ Le dossier **`ml/images_test/`** contient 4 photos de feuilles prêtes à tester
 2. **Prendre une photo** (caméra) ou **Importer une image** (galerie).
 3. **Analyser** → affichage du diagnostic, du score de confiance, du Top 3 et de la fiche conseils associée.
 4. **Conseils** → consultation des 38 fiches par plante ou par recherche.
+5. **Profil** → consultation des informations du compte et déconnexion.
+
+---
+
+## Captures d'écran
+
+### Authentification & Profil
+| Connexion | Inscription | Profil |
+| :---: | :---: | :---: |
+| ![Connexion](docs/screenshots/connexion.png) | ![Inscription](docs/screenshots/inscription.png) | ![Profil](docs/screenshots/profil.jpg) |
+
+### Accueil, Caméra & Aperçu
+| Accueil | Caméra | Aperçu avant analyse |
+| :---: | :---: | :---: |
+| ![Accueil](docs/screenshots/accueil.jpg) | ![Caméra](docs/screenshots/camera.jpg) | ![Aperçu](docs/screenshots/apercu.jpg) |
+
+### Diagnostic IA & Conseils
+| Diagnostic IA | Fiche conseils associée | Page Conseils (38 fiches) |
+| :---: | :---: | :---: |
+| ![Diagnostic IA](docs/screenshots/diagnostic.jpg) | ![Fiche conseils](docs/screenshots/diagnostic_fiche.png) | ![Conseils](docs/screenshots/conseils.jpg) |
